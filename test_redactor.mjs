@@ -7,10 +7,10 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { redactBuffer, redactText } from './main.mjs';
+import { redactBuffer, redactText } from './main.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const MAIN = join(HERE, 'main.mjs');
+const MAIN = join(HERE, 'main.ts');
 let passed = 0;
 
 function check(name, fn) {
