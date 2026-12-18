@@ -1,0 +1,22 @@
+== test run: node test_redactor.mjs ==
+PASS: official sample via pipe: user=alice@example.com token=sk_...
+PASS: pk_ and mfk_ tokens are redacted
+PASS: sk_ token shorter than 12 chars is not redacted
+PASS: token regex allows letters, digits, underscore, hyphen
+PASS: ordinary email addresses are redacted
+PASS: non-email text and too-short TLD are not redacted
+PASS: 16-digit cards with hyphen, space, or no separator match
+PASS: 15-digit and 17-digit digit runs are not matched
+PASS: mixed separators and non-boundary cards follow regex semantics
+PASS: ordering: token-like string containing @ matches sequential replacement
+PASS: ordering: email runs before card regex
+PASS: empty input stays empty
+PASS: no-match text preserved including missing trailing newline
+PASS: binary-safe bytes preserved exactly
+PASS: file mode: multiple .in files to .out files in override dirs
+  large case: input=10485760 bytes, output=7505038 bytes, wall_time=0.413s (including subprocess startup)
+PASS: large ~10MB mixed log completes with correct sampled output
+
+ALL TESTS PASSED
+total tests passed: 16
+exit_code=0
